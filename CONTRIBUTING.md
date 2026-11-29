@@ -6,9 +6,9 @@
 
 | Участник | Контур | Основные директории |
 |---|---|---|
-| **Абдулла Нурислам** | Lead Developer (Solana / Rust / Anchor) | `capstone/programs/roofic/`, `week-08-mvp/programs/`, `week-11-cpi/programs/`, Devnet-деплои |
-| **Кадирханов Жангир** | Full-stack, DeFi & Security / QA | `capstone/app/`, `capstone/scoring/`, `week-09-defi/`, `week-10-dashboard/`, `week-12-security-lab/` |
-| **Йылмаз Мухаммедали** | Product & RWA / FinModel Analyst | `week-13-rwa-design/`, пресеты объектов, юнит-экономика |
+| **Абдулла Нурислам** | Lead Developer (Solana / Rust / Anchor) | `capstone/programs/roofic/`, `team-practice/week-08-mvp/programs/`, `team-practice/week-11-cpi/programs/`, Devnet-деплои |
+| **Кадирханов Жангир** | Full-stack, DeFi & Security / QA | `capstone/app/`, `capstone/scoring/`, `team-practice/week-09-defi/`, `team-practice/week-10-dashboard/`, `team-practice/week-12-security-lab/` |
+| **Йылмаз Мухаммедали** | Product & RWA / FinModel Analyst | `team-practice/week-13-rwa-design/`, пресеты объектов, юнит-экономика |
 | **Әбілдаев Нұрым** | Team Lead, Pitch & Compliance | `docs/pitch-and-demo.md`, комплаенс SPV, приёмочное тестирование |
 
 ## 2. Ветки и коммиты
@@ -28,7 +28,7 @@ cd capstone && ROOFIC_DEVNET=1 cargo test devnet_smoke -- --nocapture
 
 # 3. Python-скоринг и финансовая модель
 python3 -m unittest discover -s capstone/scoring -v
-python3 -m unittest discover -s week-13-rwa-design/model -v
+python3 -m unittest discover -s team-practice/week-13-rwa-design/model -v
 
 # 4. Фронтенд Next.js (Capstone)
 cd capstone/app && npm test && npm run typecheck && npm run build

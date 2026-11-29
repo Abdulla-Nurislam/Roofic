@@ -64,7 +64,7 @@ flowchart TB
 Расположен в [`scoring/engine.py`](scoring/engine.py).
 - Считает чистую доходность инвестора в трёх сценариях (`bear`, `base`, `bull`) с учётом вакантности, операционных расходов, комиссии управляющего и комиссии платформы.
 - Раскладывает риск-скор (`0..100`, грейды `A`–`D`) на 4 прозрачных фактора: `vacancy`, `operating_costs`, `building_age`, `downside_yield`.
-- Формирует детерминированный SHA-256 хэш отчёта (`valuation_hash`, канонический UTF-8 JSON с `ensure_ascii=False`), полностью совпадающий между Python и TypeScript, и экспортирует эталонный каталог `PRESET_CATALOG` из трёх объектов Казахстана (см. [`../week-13-rwa-design/PRESETS.md`](../week-13-rwa-design/PRESETS.md)).
+- Формирует детерминированный SHA-256 хэш отчёта (`valuation_hash`, канонический UTF-8 JSON с `ensure_ascii=False`), полностью совпадающий между Python и TypeScript, и экспортирует эталонный каталог `PRESET_CATALOG` из трёх объектов Казахстана (см. [`../team-practice/week-13-rwa-design/PRESETS.md`](../team-practice/week-13-rwa-design/PRESETS.md)).
 
 ```bash
 cd scoring

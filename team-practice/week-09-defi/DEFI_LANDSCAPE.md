@@ -32,7 +32,7 @@
 ### Jupiter — агрегатор
 1. `GET https://lite-api.jup.ag/swap/v1/quote` возвращает **маршрут** (какой % через какой пул), ожидаемый выход, `otherAmountThreshold` (минимум с учётом slippage), price impact.
 2. `POST /swap/v1/swap` собирает **v0-транзакцию** с address lookup tables: ComputeBudget → создание ATA → wrap SOL → вызов Jupiter → unwrap.
-3. Пользователь подписывает и отправляет транзакцию. **Slippage** (`50 bps` = 0.5% в Capstone UI) защищает от sandwich-атак: если выход ниже порога, вся транзакция откатывается. При недоступности API или rate-limit (`HTTP 429`) клиент [`capstone/app/src/lib/defi.ts`](../capstone/app/src/lib/defi.ts) безопасно переключается на индикативную котировку из здорового фида Pyth (`conservativePrice = price − conf`).
+3. Пользователь подписывает и отправляет транзакцию. **Slippage** (`50 bps` = 0.5% в Capstone UI) защищает от sandwich-атак: если выход ниже порога, вся транзакция откатывается. При недоступности API или rate-limit (`HTTP 429`) клиент [`capstone/app/src/lib/defi.ts`](../../capstone/app/src/lib/defi.ts) безопасно переключается на индикативную котировку из здорового фида Pyth (`conservativePrice = price − conf`).
 
 Jupiter работает только в mainnet, поэтому в курсе мы запрашиваем реальную котировку и разбираем транзакцию, но не отправляем её.
 

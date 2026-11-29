@@ -9,7 +9,7 @@
 ## Результат
 
 1. **Изучение протоколов** — [DEFI_LANDSCAPE.md](DEFI_LANDSCAPE.md): Jupiter, Raydium/Orca, Kamino, Marinade, Jito, Pyth, с моделью дохода, рисками и применимостью к Roofic.
-2. **Интеграция в приложение (MVP + Capstone)** — цены `SOL/USD` и `USDC/USD` из on-chain оракула **Pyth (`PriceUpdateV2`)**, котировка маршрута **Jupiter v6 (`1 SOL → USDC`)** и ориентир доходности резерва **Kamino USDC** встроены как в UI недели 8 (`week-08-mvp/app`), так и в финальный терминал [`capstone/app/src/lib/defi.ts`](../capstone/app/src/lib/defi.ts).
+2. **Интеграция в приложение (MVP + Capstone)** — цены `SOL/USD` и `USDC/USD` из on-chain оракула **Pyth (`PriceUpdateV2`)**, котировка маршрута **Jupiter v6 (`1 SOL → USDC`)** и ориентир доходности резерва **Kamino USDC** встроены как в UI недели 8 (`week-08-mvp/app`), так и в финальный терминал [`capstone/app/src/lib/defi.ts`](../../capstone/app/src/lib/defi.ts).
 3. **Рабочие скрипты и юнит-тесты** на живых данных и синтетических тест-векторах:
 
 | Скрипт | Что делает |

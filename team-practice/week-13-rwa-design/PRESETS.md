@@ -1,6 +1,6 @@
 # Эталонные пресеты объектов RWA (`PRESET_CATALOG`)
 
-Документ фиксирует аналитические паспорта трёх демонстрационных объектов недвижимости Казахстана, используемых в финансовой модели [`model/unit_economics.py`](model/unit_economics.py), эталонном Python-скоринге [`../capstone/scoring/engine.py`](../capstone/scoring/engine.py), веб-терминале [`../capstone/app/src/lib/scoring.ts`](../capstone/app/src/lib/scoring.ts) и ончейн-деплое в Solana Devnet.
+Документ фиксирует аналитические паспорта трёх демонстрационных объектов недвижимости Казахстана, используемых в финансовой модели [`model/unit_economics.py`](model/unit_economics.py), эталонном Python-скоринге [`../../capstone/scoring/engine.py`](../../capstone/scoring/engine.py), веб-терминале [`../../capstone/app/src/lib/scoring.ts`](../../capstone/app/src/lib/scoring.ts) и ончейн-деплое в Solana Devnet.
 
 > **Дисклеймер:** параметры доходности, вакантности и операционных расходов являются **иллюстративными модельными допущениями** для демонстрации работы протокола и детерминированного скоринга. Перед реальным размещением каждый объект обязан пройти независимую оценку и аудит SPV.
 
@@ -36,7 +36,7 @@
 
 ## 3. Сценарная доходность, риск-скор и ончейн-хэш (`valuation_hash`)
 
-Значения полностью совпадают между Python ([`capstone/scoring/engine.py`](../capstone/scoring/engine.py)) и TypeScript ([`capstone/app/src/lib/scoring.ts`](../capstone/app/src/lib/scoring.ts)):
+Значения полностью совпадают между Python ([`capstone/scoring/engine.py`](../../capstone/scoring/engine.py)) и TypeScript ([`capstone/app/src/lib/scoring.ts`](../../capstone/app/src/lib/scoring.ts)):
 
 | Объект | Bear / Base / Bull | Risk Score | Грейд | Разложение факторов (`vacancy` / `opex` / `age` / `downside`) | SHA-256 `valuation_hash` |
 |---|:---:|---:|:---:|:---:|---|
@@ -50,7 +50,7 @@
 
 ## 4. Привязка к ончейн-аккаунтам в Solana Devnet
 
-Все три пресета развёрнуты в кластере **Solana Devnet** скриптом [`capstone/app/scripts/seed.ts`](../capstone/app/scripts/seed.ts):
+Все три пресета развёрнуты в кластере **Solana Devnet** скриптом [`capstone/app/scripts/seed.ts`](../../capstone/app/scripts/seed.ts):
 
 | Объект | `Property` PDA | `vault` PDA (Demo USDC) |
 |---|---|---|

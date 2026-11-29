@@ -16,7 +16,7 @@
 // each holder's `Position`. If a share token could move between wallets outside this
 // program, a holder could claim, transfer the shares and claim again. Secondary trading
 // needs a TransferHook that settles rent on every transfer — documented in
-// week-13-rwa-design/RWA_DESIGN.md, deliberately NOT built here.
+// team-practice/week-13-rwa-design/RWA_DESIGN.md, deliberately NOT built here.
 //
 // Security rules from Week 12 apply throughout: every authority is a `Signer` tied
 // with `has_one`, program ids are `Program<..>`/`Interface<..>`, typed `Account<T>`

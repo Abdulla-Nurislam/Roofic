@@ -14,7 +14,7 @@
 
 - [ ] Пройдена сборка и тесты затронутой Anchor-программы (`cargo build-sbf && cargo test`)
 - [ ] Для новых ограничений добавлены негативные тесты с проверкой неизменности стейта
-- [ ] Пройдены тесты Python-модулей (`capstone/scoring`, `week-13-rwa-design/model`), если затронуты
+- [ ] Пройдены тесты Python-модулей (`capstone/scoring`, `team-practice/week-13-rwa-design/model`), если затронуты
 - [ ] Пройдены `npm run typecheck` и `npm run build` в `capstone/app` (если затронут UI/DeFi)
 - [ ] При изменении формул скоринга подтверждено совпадение SHA-256 между Python и TypeScript
 - [ ] В диффе нет секретов, `.env*.local`, приватных ключей и артефактов `target/` / `.next/`

@@ -38,7 +38,7 @@
 | Захват средств инвесторов при паузе или отзыве KYC | `claim_rent` намеренно не проверяет `config.paused` и не требует активной записи `Investor` | Тесты `pause_blocks_buying_and_rent_but_never_claims`, `revoked_investor_can_still_claim_accrued_rent` |
 | Подмена токен-программы (Arbitrary CPI) и переполнения | Типизированные `Program<Token2022>` / `Interface<TokenInterface>`, `transfer_checked`, `checked_*` + `overflow-checks = true` | Тесты `wrong_payment_token_program_is_rejected`, `money_is_conserved_with_the_spl_token_program`, `money_is_conserved_with_the_token2022_program` |
 | Произвольное завышение комиссий администратором | Жёсткий потолок `MAX_FEE_BPS = 2_000` (20%) на уровне контракта | Тест `only_the_admin_can_pause_and_fees_are_capped` |
-| Подмена фида оракула на фронтенде/клиенте | Проверка владельца аккаунта Pyth Receiver (`rec5EKMG…`) при декодировании `PriceUpdateV2` | `week-09-defi/src/pyth.ts`, `capstone/app/src/lib/defi.ts` |
+| Подмена фида оракула на фронтенде/клиенте | Проверка владельца аккаунта Pyth Receiver (`rec5EKMG…`) при декодировании `PriceUpdateV2` | `team-practice/week-09-defi/src/pyth.ts`, `capstone/app/src/lib/defi.ts` |
 
 ---
 
@@ -48,6 +48,6 @@
 |---|---|---|
 | **Один ключ `admin` и `upgrade_authority`** | Упрощённое администрирование учебного деплоя в Devnet | Перенос `admin` и `upgrade_authority` на мультисиг (Squads) + timelock |
 | **Нет вторичного рынка долей** | `NonTransferable` исключает рассинхронизацию рентного аккумулятора без сложного хука | Внедрение `TransferHook`, синхронизирующего `Position` и `reward_debt` при каждом переводе |
-| **Доверие к off-chain KYC и УК (`manager`)** | Блокчейн не может принудить арендатора перевести фиат в USDC без юридического контура | Юридическая структура SPV и публичный аудит отчётов УК (`week-13-rwa-design/RWA_DESIGN.md`) |
+| **Доверие к off-chain KYC и УК (`manager`)** | Блокчейн не может принудить арендатора перевести фиат в USDC без юридического контура | Юридическая структура SPV и публичный аудит отчётов УК (`team-practice/week-13-rwa-design/RWA_DESIGN.md`) |
 | **Остаток округления (dust)** | Целочисленное деление `net * 1e12 / shares_sold` оставляет `< shares_sold` минимальных единиц в `vault` | Доказано инвариантом в тестах (`vault < 25` базовых единиц, инсольвентность невозможна) |
 | **Окружение Devnet и публичный RPC** | Учебный проект без собственного валидатора и платного RPC | Выделенный RPC-провайдер с резервированием и мониторинг событий контракта |

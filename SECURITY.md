@@ -60,7 +60,7 @@
 
 - Стоимость тестовых токенов Devnet SOL / Demo USDC и ограничения публичных RPC/faucet.
 - Осознанные архитектурные ограничения учебного MVP, задокументированные в [`docs/risk-and-security-model.md`](docs/risk-and-security-model.md) (одиночный ключ `admin` в Devnet, off-chain верификация SPV/УК, отсутствие вторичного рынка).
-- Учебные уязвимости, намеренно реализованные в [`week-12-security-lab/`](week-12-security-lab/) для демонстрации атак и их исправлений.
+- Учебные уязвимости, намеренно реализованные в [`team-practice/week-12-security-lab/`](team-practice/week-12-security-lab/) для демонстрации атак и их исправлений.
 
 ---
 

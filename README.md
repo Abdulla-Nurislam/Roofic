@@ -102,21 +102,21 @@ flowchart LR
 
 ## Карта курса
 
-Репозиторий организован **по неделям тематического плана**: каждая папка `week-NN-*` — самостоятельная лабораторная с собственным `README.md`, а финальный продукт находится в [`capstone/`](capstone/).
+Репозиторий организован **по неделям тематического плана**: практические задания команды по неделям 3–13 собраны в [`team-practice/`](team-practice/), а финальный продукт находится в [`capstone/`](capstone/).
 
 | Неделя | Тема | РО | Папка | Статус |
 |-------:|------|:--:|-------|:------:|
-| 3 | Rust для Solana-разработчика | РО2 | [week-03-rust-cli](week-03-rust-cli/) | ✅ (7 тестов) |
-| 4 | Первая Solana Program (native) | РО2 | [week-04-native-program](week-04-native-program/) | ✅ (4 теста, Devnet) |
-| 5 | Anchor Framework: Counter | РО2 | [week-05-anchor-counter](week-05-anchor-counter/) | ✅ (7 тестов, Devnet) |
-| 6 | Accounts, PDAs: on-chain профиль | РО2 | [week-06-pda-profile](week-06-pda-profile/) | ✅ (7 тестов, Devnet) |
-| 7 | SPL Tokens & Token Extensions | РО2 | [week-07-spl-token](week-07-spl-token/) | ✅ (Token-2022, Devnet) |
-| 8 | РК1 · Build Sprint: первый Web3 MVP | РО3 | [week-08-mvp](week-08-mvp/) | ✅ (9 тестов, Next.js, Devnet) |
-| 9 | DeFi на Solana (Pyth, Jupiter, Kamino) | РО3 | [week-09-defi](week-09-defi/) | ✅ (6 тестов + интеграция) |
-| 10 | RPC, API и blockchain data | РО3 | [week-10-dashboard](week-10-dashboard/) | ✅ (7 тестов, Next.js) |
-| 11 | CPI и composable applications | РО3 | [week-11-cpi](week-11-cpi/) | ✅ (11 тестов, 2 программы) |
-| 12 | Security & Exploit Lab | РО4 | [week-12-security-lab](week-12-security-lab/) | ✅ (11 эксплойт/фикс-тестов) |
-| 13 | RWA, Stablecoins и платежи | РО4 | [week-13-rwa-design](week-13-rwa-design/) | ✅ (22 теста финмодели) |
+| 3 | Rust для Solana-разработчика | РО2 | [team-practice/week-03-rust-cli](team-practice/week-03-rust-cli/) | ✅ (7 тестов) |
+| 4 | Первая Solana Program (native) | РО2 | [team-practice/week-04-native-program](team-practice/week-04-native-program/) | ✅ (4 теста, Devnet) |
+| 5 | Anchor Framework: Counter | РО2 | [team-practice/week-05-anchor-counter](team-practice/week-05-anchor-counter/) | ✅ (7 тестов, Devnet) |
+| 6 | Accounts, PDAs: on-chain профиль | РО2 | [team-practice/week-06-pda-profile](team-practice/week-06-pda-profile/) | ✅ (7 тестов, Devnet) |
+| 7 | SPL Tokens & Token Extensions | РО2 | [team-practice/week-07-spl-token](team-practice/week-07-spl-token/) | ✅ (Token-2022, Devnet) |
+| 8 | РК1 · Build Sprint: первый Web3 MVP | РО3 | [team-practice/week-08-mvp](team-practice/week-08-mvp/) | ✅ (9 тестов, Next.js, Devnet) |
+| 9 | DeFi на Solana (Pyth, Jupiter, Kamino) | РО3 | [team-practice/week-09-defi](team-practice/week-09-defi/) | ✅ (6 тестов + интеграция) |
+| 10 | RPC, API и blockchain data | РО3 | [team-practice/week-10-dashboard](team-practice/week-10-dashboard/) | ✅ (7 тестов, Next.js) |
+| 11 | CPI и composable applications | РО3 | [team-practice/week-11-cpi](team-practice/week-11-cpi/) | ✅ (11 тестов, 2 программы) |
+| 12 | Security & Exploit Lab | РО4 | [team-practice/week-12-security-lab](team-practice/week-12-security-lab/) | ✅ (11 эксплойт/фикс-тестов) |
+| 13 | RWA, Stablecoins и платежи | РО4 | [team-practice/week-13-rwa-design](team-practice/week-13-rwa-design/) | ✅ (22 теста финмодели) |
 | 14 | Capstone Build Week | РО5 | [capstone](capstone/) | ✅ (33 Rust + 10 Python тестов, Next.js, Devnet) |
 | 15 | РК2 · Solana Demo Day (5–7 мин питч и live demo) | РО5 | [docs/pitch-and-demo.md](docs/pitch-and-demo.md) | ✅ |
 | 16 | Защита проекта (Q&A, архитектура и безопасность) | РО1–5 | [docs/pitch-and-demo.md](docs/pitch-and-demo.md) | ✅ |
@@ -158,7 +158,7 @@ ROOFIC_DEVNET=1 cargo test devnet_smoke -- --nocapture
 
 # Юнит-тесты Python-скоринга и RWA финмодели
 python3 -m unittest discover -s capstone/scoring -v
-python3 -m unittest discover -s week-13-rwa-design/model -v
+python3 -m unittest discover -s team-practice/week-13-rwa-design/model -v
 
 # Запуск веб-интерфейса Capstone (http://localhost:3014)
 cd capstone/app && npm ci && npm run dev
