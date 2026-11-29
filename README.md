@@ -17,6 +17,18 @@
 
 ---
 
+## Capstone MVP (Solana Devnet)
+
+| Параметр | Значение |
+|---|---|
+| **Capstone Program ID (Devnet)** | [`EvLmbfYUs5m5YHWm4QWCeQfy63df4BBiaBiZw8Rf12mo`](https://explorer.solana.com/address/EvLmbfYUs5m5YHWm4QWCeQfy63df4BBiaBiZw8Rf12mo?cluster=devnet) |
+| **PlatformConfig PDA** | [`4RhKLNHHhzAwXLhed7E6ttoSx4vRHZWeEfEHMucHVwTn`](https://explorer.solana.com/address/4RhKLNHHhzAwXLhed7E6ttoSx4vRHZWeEfEHMucHVwTn?cluster=devnet) |
+| **Demo USDC Mint (Devnet)** | [`F1imQF4YjuKZDVYMRrVGZi3sffTmUFUu1KbKdQhgcN73`](https://explorer.solana.com/address/F1imQF4YjuKZDVYMRrVGZi3sffTmUFUu1KbKdQhgcN73?cluster=devnet) |
+| **Папка продукта** | [`capstone/`](capstone/) (смарт-контракт Anchor + веб-интерфейс [`capstone/app/`](capstone/app/) + скоринг [`capstone/scoring/`](capstone/scoring/)) |
+| **Все деплои и транзакции** | [`docs/devnet-deployments.md`](docs/devnet-deployments.md) |
+
+---
+
 ## О проекте
 
 ### Проблема

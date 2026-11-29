@@ -53,7 +53,6 @@ flowchart TB
 5. `buy_shares(shares)` — проверяет KYC-запись инвестора, увеличивает монотонный счётчик `property.shares_sold`, переводит `cost - fee` владельцу и `fee` в казну, начисляет прошлый доход в `unclaimed`, обновляет `reward_debt` и выпускает share-токены.
 6. `deposit_rent(amount)` — вызывается `manager`; удерживает `rent_fee_bps` в казну, остаток кладёт в `vault` и увеличивает `acc_rent_per_share` в расчёте на `property.shares_sold`.
 7. `claim_rent()` — выплачивает инвестору накопленный доход из `vault` по подписи PDA объекта (работает даже при `paused = true` и после отзыва KYC, чтобы средства инвестора никогда не блокировались).
-8. `initialize_reserve_vault()` / `deposit_reserve(amount)` / `withdraw_reserve(shares_amount)` — опциональный контур резервного хранилища (`ReserveVault` PDA + математика долей в [`programs/roofic/src/instructions/vault_ops.rs`](programs/roofic/src/instructions/vault_ops.rs)).
 
 ### Почему `NonTransferable` + монотонный `property.shares_sold`
 Учёт арендного дохода ведётся через `reward_debt` в аккаунте `Position`.
