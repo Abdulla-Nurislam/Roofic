@@ -52,6 +52,9 @@ npm run seed
 | `KYC_APPROVER_KEYPAIR_PATH` | Ключ для демо-KYC | `ADMIN_KEYPAIR_PATH` |
 | `FAUCET_KEYPAIR_PATH` | Ключ выпуска Demo USDC | `ADMIN_KEYPAIR_PATH` |
 | `ADMIN_KEYPAIR_PATH` | Общий запасной ключ | `~/.config/solana/id.json` |
+| `KYC_APPROVER_KEYPAIR_JSON` | 64-байтный JSON-массив ключа для демо-KYC (для облачного деплоя, например Vercel; приоритет выше `*_PATH`) | `ADMIN_KEYPAIR_JSON` |
+| `FAUCET_KEYPAIR_JSON` | 64-байтный JSON-массив ключа выпуска Demo USDC (приоритет выше `*_PATH`) | `ADMIN_KEYPAIR_JSON` |
+| `ADMIN_KEYPAIR_JSON` | Общий запасной 64-байтный JSON-массив ключа (приоритет выше `*_PATH`) | — |
 
 Лимиты `/api/faucet`: от 1 до 5 000 USDC за запрос, до 4 запросов в минуту на кошелёк для каждого действия и до 20 на IP.
 

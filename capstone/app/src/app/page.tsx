@@ -377,8 +377,14 @@ export default function CapstonePage() {
       setToast({ kind: "ok", text: label, sig });
       await refresh();
     } catch (e: unknown) {
-      const msg = e instanceof Error ? e.message : String(e);
-      setToast({ kind: "error", text: msg.split("\n")[0].slice(0, 200) });
+      const errObj = e as { message?: string; transactionMessage?: string; logs?: string[] } | null;
+      const rawMsg = errObj?.transactionMessage || (e instanceof Error ? e.message : String(e));
+      const logHint = Array.isArray(errObj?.logs)
+        ? errObj.logs.find((l) => l.includes("Error Message:") || l.includes("failed:"))
+        : undefined;
+      const cleaned = rawMsg.replace(/\s+/g, " ").trim();
+      const display = logHint ? `${cleaned} — ${logHint}` : cleaned;
+      setToast({ kind: "error", text: display.slice(0, 260) });
     } finally {
       setBusy(null);
     }

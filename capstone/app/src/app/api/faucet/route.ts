@@ -58,15 +58,74 @@ function checkRateLimit(key: string, maxRequests: number): boolean {
 }
 
 /**
- * Supports role-separated keys in staging/production (`KYC_APPROVER_KEYPAIR_PATH` vs
- * `FAUCET_KEYPAIR_PATH`), falling back to `ADMIN_KEYPAIR_PATH` / `~/.config/solana/id.json`
+ * Parses a Solana keypair JSON number array (64 bytes, values 0..255), stripping
+ * surrounding matching quotes if the value was quoted in an env var dashboard.
+ */
+function parseKeypairJson(rawJson: string, sourceLabel: string): Keypair {
+  let normalized = rawJson.trim();
+  if (
+    (normalized.startsWith('"') && normalized.endsWith('"')) ||
+    (normalized.startsWith("'") && normalized.endsWith("'"))
+  ) {
+    normalized = normalized.slice(1, -1).trim();
+  }
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(normalized);
+  } catch {
+    throw new Error(`Invalid JSON in ${sourceLabel}: expected a 64-byte JSON number array`);
+  }
+
+  if (
+    !Array.isArray(parsed) ||
+    parsed.length !== 64 ||
+    !parsed.every((n) => typeof n === "number" && Number.isInteger(n) && n >= 0 && n <= 255)
+  ) {
+    throw new Error(`Invalid keypair in ${sourceLabel}: expected a 64-byte JSON number array`);
+  }
+
+  return Keypair.fromSecretKey(Uint8Array.from(parsed));
+}
+
+/**
+ * Supports role-separated keys in staging/production (`KYC_APPROVER_KEYPAIR_JSON` /
+ * `KYC_APPROVER_KEYPAIR_PATH` vs `FAUCET_KEYPAIR_JSON` / `FAUCET_KEYPAIR_PATH`),
+ * falling back to `ADMIN_KEYPAIR_JSON` / `ADMIN_KEYPAIR_PATH` / `~/.config/solana/id.json`
  * only on localnet/devnet sandbox clusters.
  */
-function loadRoleKeypair(roleEnvVar: "KYC_APPROVER_KEYPAIR_PATH" | "FAUCET_KEYPAIR_PATH"): Keypair {
-  const fallback = process.env.ADMIN_KEYPAIR_PATH ?? path.join(homedir(), ".config", "solana", "id.json");
-  const keypairPath = process.env[roleEnvVar] ?? fallback;
-  const raw = JSON.parse(readFileSync(/*turbopackIgnore: true*/ keypairPath, "utf8")) as number[];
-  return Keypair.fromSecretKey(Uint8Array.from(raw));
+function loadRoleKeypair(role: "kyc" | "faucet"): Keypair {
+  const jsonEnvVar = role === "kyc" ? "KYC_APPROVER_KEYPAIR_JSON" : "FAUCET_KEYPAIR_JSON";
+  const pathEnvVar = role === "kyc" ? "KYC_APPROVER_KEYPAIR_PATH" : "FAUCET_KEYPAIR_PATH";
+
+  const roleJson = process.env[jsonEnvVar]?.trim();
+  if (roleJson) {
+    return parseKeypairJson(roleJson, jsonEnvVar);
+  }
+
+  const adminJson = process.env.ADMIN_KEYPAIR_JSON?.trim();
+  if (adminJson) {
+    return parseKeypairJson(adminJson, "ADMIN_KEYPAIR_JSON");
+  }
+
+  const keypairPath =
+    process.env[pathEnvVar]?.trim() ||
+    process.env.ADMIN_KEYPAIR_PATH?.trim() ||
+    path.join(homedir(), ".config", "solana", "id.json");
+
+  let contents: string;
+  try {
+    contents = readFileSync(/*turbopackIgnore: true*/ keypairPath, "utf8");
+  } catch (e: unknown) {
+    if ((e as NodeJS.ErrnoException)?.code === "ENOENT") {
+      throw new Error(
+        `Server faucet/KYC keypair is not configured. Set ${jsonEnvVar} or ADMIN_KEYPAIR_JSON in environment variables (or provide ${pathEnvVar} / ADMIN_KEYPAIR_PATH locally).`,
+      );
+    }
+    throw e;
+  }
+
+  return parseKeypairJson(contents, keypairPath);
 }
 
 /**
@@ -115,7 +174,7 @@ export async function POST(req: Request) {
     const connection = new Connection(RPC_URL, "confirmed");
 
     if (body.action === "kyc_approve") {
-      const kycApprover = loadRoleKeypair("KYC_APPROVER_KEYPAIR_PATH");
+      const kycApprover = loadRoleKeypair("kyc");
       const provider = new AnchorProvider(connection, new Wallet(kycApprover), { commitment: "confirmed" });
       const program = new Program<Roofic>(idl as unknown as Roofic, provider);
       const recordPda = investorPda(targetWallet);
@@ -145,7 +204,7 @@ export async function POST(req: Request) {
         );
       }
 
-      const faucetSigner = loadRoleKeypair("FAUCET_KEYPAIR_PATH");
+      const faucetSigner = loadRoleKeypair("faucet");
       const provider = new AnchorProvider(connection, new Wallet(faucetSigner), { commitment: "confirmed" });
       const program = new Program<Roofic>(idl as unknown as Roofic, provider);
       const cfg = await program.account.platformConfig.fetch(configPda());
